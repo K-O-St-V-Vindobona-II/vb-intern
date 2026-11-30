@@ -24,7 +24,10 @@ export default defineConfig({
     },
   },
   server: {
-    allowedHosts: ['intern.vindobona2.at.dev.schimpl.cc'],
+    // No host names in the repository: a reverse proxy that serves the dev
+    // server under its own domain lists that domain in the environment
+    // variable __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS (comma-separated), which
+    // Vite adds to server.allowedHosts by itself.
     // Coverage reports are rewritten on every test run; watching them would
     // trigger a full page reload per generated HTML file in the dev browser.
     watch: { ignored: ['**/coverage/**'] },
