@@ -6,6 +6,7 @@ import type {
   ExportConfig,
   ExportRequestPayload,
   KeysListResponse,
+  JubileeBandsResponse,
   MemberDetail,
   MemberDismissed,
   MemberSelfServiceDetail,
@@ -50,6 +51,10 @@ export default {
     return api.get<Blob>('/standesdb/keys/download', {
       responseType: 'blob',
     })
+  },
+
+  getJubileeBands() {
+    return api.get<JubileeBandsResponse>('/standesdb/jubilee-bands')
   },
 
   getReferenceData() {

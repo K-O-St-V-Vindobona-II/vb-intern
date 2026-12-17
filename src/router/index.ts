@@ -104,6 +104,14 @@ const router = createRouter({
           },
         },
         {
+          path: 'standesdb/jubilee-bands',
+          name: 'standesdb-jubilee-bands',
+          component: () => import('../views/standesdb/JubileeBandsView.vue'),
+          meta: {
+            requiredPermissions: ['jubileeBands'],
+          },
+        },
+        {
           path: 'payment',
           name: 'payment-info',
           component: () => import('../views/PaymentInfoView.vue'),

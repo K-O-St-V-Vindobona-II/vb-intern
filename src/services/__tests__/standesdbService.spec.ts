@@ -97,6 +97,11 @@ describe('standesdbService', () => {
     expect(mockPost).toHaveBeenCalledWith('/standesdb/export', data, { responseType: 'blob' })
   })
 
+  it('getJubileeBands fetches /standesdb/jubilee-bands', () => {
+    standesdbService.getJubileeBands()
+    expect(mockGet).toHaveBeenCalledWith('/standesdb/jubilee-bands')
+  })
+
   it('getKeysList fetches /standesdb/keys', () => {
     standesdbService.getKeysList()
     expect(mockGet).toHaveBeenCalledWith('/standesdb/keys')
