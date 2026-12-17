@@ -363,3 +363,38 @@ export interface KeysListResponse {
   key_names: string[]
   members: KeysListMember[]
 }
+
+// GET /standesdb/jubilee-bands: the planning list of jubilee bands.
+export type JubileeBasisKind = 'aufnahme' | 'burschung'
+
+export interface JubileeBandMember {
+  id: string
+  cn: string
+  state_label: string | null
+}
+
+export interface UpcomingJubileeBand {
+  member: JubileeBandMember
+  band: string
+  semesters: number
+  // e.g. "SS 2027"; a span such as "WS 2000/01 bis WS 2001/02" when imprecise
+  semester_label: string
+  basis_kind: JubileeBasisKind
+  basis_label: string
+  imprecise: boolean
+}
+
+export interface OverdueJubileeBands {
+  member: JubileeBandMember
+  // missing bands above the highest one received, ascending
+  semesters: number[]
+  basis_kind: JubileeBasisKind
+  basis_label: string
+  imprecise: boolean
+}
+
+export interface JubileeBandsResponse {
+  upcoming: UpcomingJubileeBand[]
+  overdue: OverdueJubileeBands[]
+  undated_count: number
+}

@@ -34,6 +34,12 @@ export function useNavigation() {
           command: () => router.push({ name: 'standesdb-keys' }),
         },
         {
+          label: 'Jubelbänder',
+          icon: 'pi pi-star',
+          visible: hasPermission('jubileeBands'),
+          command: () => router.push({ name: 'standesdb-jubilee-bands' }),
+        },
+        {
           label: 'Änderungs-Anträge',
           icon: 'pi pi-file-edit',
           visible: hasPermission('standesdbVbwAdmin') || hasPermission('standesdbVbnAdmin'),

@@ -104,7 +104,9 @@ describe('useNavigation', () => {
       const standesdbGroup = findItem(mainMenuItems.value, 'Standesdatenbank')
       const exportItem = findChildItem(standesdbGroup, 'Export')
       const changeRequestsItem = findChildItem(standesdbGroup, 'Änderungs-Anträge')
+      const jubileeItem = findChildItem(standesdbGroup, 'Jubelbänder')
 
+      expect(jubileeItem?.visible).toBe(false)
       expect(p4xGroup?.visible).toBe(false)
       expect(systemGroup?.visible).toBe(false)
       expect(wwwGroup?.visible).toBe(false)
@@ -133,6 +135,20 @@ describe('useNavigation', () => {
       changeRequestsItem?.command?.()
 
       expect(mockPush).toHaveBeenCalledWith({ name: 'standesdb-change-requests' })
+    })
+
+    it('places "Jubelbänder" right after "Schlüsselliste" and opens the jubilee-band list', () => {
+      const authStore = useAuthStore()
+      authStore.user = buildUser(['keylist', 'jubileeBands'])
+      const standesdbGroup = findItem(useNavigation().mainMenuItems.value, 'Standesdatenbank')
+      const labels = (standesdbGroup?.items ?? []).map((item) => item.label)
+      const jubileeItem = findChildItem(standesdbGroup, 'Jubelbänder')
+
+      jubileeItem?.command?.()
+
+      expect(labels.indexOf('Jubelbänder')).toBe(labels.indexOf('Schlüsselliste') + 1)
+      expect(jubileeItem?.visible).toBe(true)
+      expect(mockPush).toHaveBeenCalledWith({ name: 'standesdb-jubilee-bands' })
     })
 
     it('shows permission-gated items when the user has the permission', () => {

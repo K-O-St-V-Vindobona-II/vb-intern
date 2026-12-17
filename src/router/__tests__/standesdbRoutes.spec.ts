@@ -26,6 +26,13 @@ describe('standesdb routes with an id in the API path', () => {
     expect(router.resolve('/standesdb/change-requests').name).toBe('standesdb-change-requests')
   })
 
+  it('serves the jubilee-band list only with the jubileeBands permission', () => {
+    const resolved = router.resolve('/standesdb/jubilee-bands')
+
+    expect(resolved.name).toBe('standesdb-jubilee-bands')
+    expect(resolved.meta['requiredPermissions']).toEqual(['jubileeBands'])
+  })
+
   it.each([
     ['/standesdb/change-requests/..%2F..%2Fauth%2Fsessions', 'an encoded path traversal'],
     ['/standesdb/contacts/..%2F..%2Fauth%2Fsessions', 'an encoded path traversal'],
